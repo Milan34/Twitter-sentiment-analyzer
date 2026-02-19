@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            color: #555;
+        }
+        .section p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tweet Analysis Report</h1>
+    <div class="section">
+        <h2>Tweet</h2>
+        <p>{{ selected_tweet }}</p>
+    </div>
+    <div class="section">
+        <h2>Sentiment Analysis</h2>
+        <p>Result: {{ sentiment_result }}</p>
+    </div>
+    <div class="section">
+        <h2>Spam Detection</h2>
+        <p>Result: {{ spam_result }}</p>
+    </div>
+    <div class="section">
+        <h2>Tweet Characteristics</h2>
+        <p>Length: {{ characteristics_result["Length"] }}</p>
+        <p>Contains Offensive Language: {{ characteristics_result["Contains Offensive Language"] }}</p>
+    </div>
+</body>
+</html>

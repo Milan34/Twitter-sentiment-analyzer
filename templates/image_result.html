@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Tweet Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+            font-family: 'Segoe UI', sans-serif;
+            padding-top: 40px;
+        }
+        .result-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        h2, h4, h5 {
+            font-weight: bold;
+        }
+        .btn-back {
+            margin-top: 20px;
+        }
+        .characteristics {
+            list-style: none;
+            padding-left: 0;
+        }
+        .characteristics li::before {
+            content: "🔎 ";
+        }
+        .btn-analyze-threat {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="result-box mx-auto" style="max-width: 800px;">
+        <h2 class="text-center text-dark">🖼️ Image Analysis Result</h2>
+        <hr>
+
+        {% if image_url %}
+        <div class="text-center mb-3">
+            <img src="{{ image_url }}" class="img-fluid rounded" style="max-width: 400px;" alt="Tweet Image">
+            <p class="mt-2 text-muted small">Image Source: <a href="{{ image_url }}" target="_blank">{{ image_url }}</a></p>
+        </div>
+        {% endif %}
+
+        {% if caption %}
+        <h5 class="text-primary">📝 Image Intent (Caption Generated):</h5>
+        <p>{{ caption }}</p>
+        {% endif %}
+
+        {% if sentiment %}
+        <h5 class="text-success">Image Sentiment:
+            <span class="badge bg-success">{{ sentiment }}</span> {{ emoji }}
+        </h5>
+        {% endif %}
+
+        {% if characteristics %}
+        <div class="mt-4">
+            <h5>🌟 Image Characteristics:</h5>
+            <ul class="characteristics">
+                {% for c in characteristics %}
+                    <li>{{ c }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if show_threat %}
+        <div class="mt-4">
+            <h5 class="text-danger">🚨 Threat Score</h5>
+            <img src="{{ graph }}" class="img-fluid rounded" style="max-width: 300px;" alt="Threat graph">
+            <ul class="characteristics mt-3">
+                {% for c in characteristics %}
+                    <li>{{ c }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% else %}
+        <!-- Analyze Threat Button -->
+       <form method="POST" action="/analyze_threat">
+            <input type="hidden" name="tweet" value="{{ image_url }}">
+            <input type="hidden" name="caption" value="{{ caption }}">
+            <div class="text-center btn-analyze-threat">
+              <button type="submit" class="btn btn-danger">⚡ Analyze Threat</button>
+            </div>
+       </form>
+        {% endif %}
+
+        {% if profile %}
+        <div class="mt-4 text-center">
+            <h5>👤 User Profile</h5>
+            {% if profile.profile_image_url %}
+            <img src="{{ profile.profile_image_url }}" class="rounded-circle mb-2" width="100" height="100" alt="Profile pic">
+            {% endif %}
+            <p><strong>{{ profile.name }}</strong> ({{ profile.username }})</p>
+            <p><em>{{ profile.bio }}</em></p>
+            <p>Followers: <strong>{{ profile.followers }}</strong> | Tweets: <strong>{{ profile.tweets }}</strong></p>
+        </div>
+        {% endif %}
+
+        <div class="text-center btn-back">
+            <a href="/" class="btn btn-primary">🔙 Back to Home</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+ /* General Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;  /* Using a modern font */
+    background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    color: #333;
+}
+
+/* Header Styling */
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+    color: #222;
+}
+
+h2, h3 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+}
+
+/* Buttons */
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 10px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Spam and Ham Color Coding */
+.spam {
+    color: red;
+    font-weight: bold;
+}
+
+.ham {
+    color: green;
+    font-weight: bold;
+}
+
+/* Sentiment Display Box */
+.sentiment-box {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin: 20px auto;
+    width: 50%;
+}
+
+/* Emojis */
+.emoji {
+    font-size: 3em;
+    margin-top: 10px;
+}
+
+/* Pie Chart Styling */
+.pie-chart-container {
+    text-align: center;
+    margin: 20px auto;
+    width: 60%;
+}
+
+/* Threat Graph Styling */
+.threat-chart-container {
+    text-align: center;
+    margin: 20px auto;
+    width: 60%;
+}
+
+/* Results Styling */
+.result-box {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-left: 5px solid #007bff;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+/* Animation for Sentiment Result */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sentiment-box, .pie-chart-container, .threat-chart-container {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Tweet Analysis</title>
+</head>
+<body>
+    <h1>Enter a Tweet for Analysis</h1>
+    <form method="post" action="/analyze">
+        <input type="text" name="tweet" placeholder="Enter tweet here" required>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if analysis_done %}
+    <h2>Analysis Result</h2>
+    <p><strong>Tweet:</strong> {{ tweet }}</p>
+    <p><strong>Sentiment:</strong> {{ sentiment_result }}</p>
+    <p><strong>Characteristics:</strong></p>
+    <ul>
+        {% for characteristic in characteristics_result %}
+            <li>{{ characteristic }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Sentiment Distribution</h3>
+    <img src="data:image/png;base64,{{ sentiment_chart }}" alt="Sentiment Chart">
+
+    <form method="post" action="/threat-analysis">
+        <input type="hidden" name="tweet" value="{{ tweet }}">
+        <button type="submit">Go to Threat Analysis</button>
+    </form>
+    {% endif %}
+</body>
+</html>
